@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyWise | Smart Money Choices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" data-page="home">
+        <span class="logo-icon">M</span>
+        MoneyWise
+    </a>
+
+    <nav class="nav-links">
+    <button class="nav-link active" data-page="home">Home</button>
+    <button class="nav-link" data-page="dashboard">Dashboard</button>
+    <button class="nav-link" data-page="simulator">Simulator</button>
+    <button class="nav-link" data-page="transactions">Transactions</button>
+    <button class="nav-link" data-page="about">About</button>
+    <button class="nav-link" data-page="rewards">Rewards 🏆</button>
+    <button class="nav-login" id="navLoginBtn">Get Started</button>
+</nav>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+</header>
+
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
+
+        <div class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR MONEY. YOUR CHOICES.</span>
+
+                <h1>Make smarter money choices. <span>Build a better future.</span></h1>
+
+                <p>
+                    Learn to manage money through real-life stories,
+                    interactive financial decisions and simple tracking.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" data-go="simulator">
+                        Explore Simulator →
+                    </button>
+
+                    <button class="secondary-btn" data-go="about">
+                        Discover MoneyWise
+                    </button>
+                </div>
+
+                <div class="hero-note">
+                    <span>✓</span> Learn at your own pace
+                    <span>✓</span> Practice with fictional money
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-card-top">
+                    <span>Your Financial Journey</span>
+                    <span class="card-symbol">✦</span>
+                </div>
+
+                <div class="hero-illustration">₹</div>
+
+                <h3>Small choices. Big impact.</h3>
+                <p>Every decision is a chance to learn something new.</p>
+
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <small>Start learning today</small>
+            </div>
+        </div>
+
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT YOU CAN DO</span>
+            <h2>Everything you need to learn about money</h2>
+            <p>Explore simple tools designed to make financial learning easier.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon purple">▦</div>
+                <h3>Smart Dashboard</h3>
+                <p>Understand your income, expenses and available balance.</p>
+                <button data-go="dashboard">Explore Dashboard →</button>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon pink">◇</div>
+                <h3>Money Simulator</h3>
+                <p>Make choices in everyday financial situations and learn from them.</p>
+                <button data-go="simulator">Try Simulator →</button>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon blue">↗</div>
+                <h3>Track Transactions</h3>
+                <p>Record and manage your income and expenses in one place.</p>
+                <button data-go="transactions">Track Money →</button>
+            </article>
+
+        </div>
+
+
+        <div class="home-banner">
+            <div>
+                <span class="eyebrow">START YOUR JOURNEY</span>
+                <h2>Financial knowledge starts with one smart choice.</h2>
+                <p>Create an account and explore MoneyWise.</p>
+            </div>
+            <button class="primary-btn" data-go="account">Join MoneyWise →</button>
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page" id="dashboard">
+
+    <div class="page-heading">
+        <span class="eyebrow">YOUR FINANCES</span>
+        <h1>Financial Dashboard</h1>
+        <p>Understand your money. Make smarter financial decisions.</p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid">
+
+        <div class="summary-card income-card">
+            <span>Total Income</span>
+            <h2 id="totalIncome">₹0</h2>
+            <small>Recorded income</small>
+        </div>
+
+        <div class="summary-card expense-card">
+            <span>Total Expenses</span>
+            <h2 id="totalExpenses">₹0</h2>
+            <small>Recorded expenses</small>
+        </div>
+
+        <div class="summary-card balance-card">
+            <span>Available Balance</span>
+            <h2 id="availableBalance">₹0</h2>
+            <small>Income minus expenses</small>
+        </div>
+
+    </div>
+
+    <!-- CHART SECTION -->
+    <div class="charts-grid">
+
+        <div class="dashboard-panel chart-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Income vs Expenses</h2>
+                    <p>Compare your money flow</p>
+                </div>
+            </div>
+
+            <canvas id="incomeExpenseChart"></canvas>
+        </div>
+
+        <div class="dashboard-panel chart-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Expense Categories</h2>
+                    <p>Where your money goes</p>
+                </div>
+            </div>
+
+            <canvas id="expenseCategoryChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- SAVINGS OVERVIEW -->
+    <div class="dashboard-panel savings-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>💰 Savings Overview</h2>
+                <p>Your current savings progress</p>
+            </div>
+        </div>
+
+        <div class="savings-info">
+            <div>
+                <span>Current Savings</span>
+                <h2 id="savingsAmount">₹0</h2>
+            </div>
+
+            <div>
+                <span>Savings Rate</span>
+                <h2 id="savingsRate">0%</h2>
+            </div>
+        </div>
+
+        <div class="progress-track">
+            <div id="savingsProgress" class="progress-fill"></div>
+        </div>
+
+    </div>
+<!-- DAILY FINANCIAL TIPS -->
+<div class="dashboard-panel tips-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>💡 Smart Money Tips</h2>
+            <p>Simple tips to help you manage money better.</p>
+        </div>
+    </div>
+
+    <div class="tips-grid">
+
+        <div class="tip-card">
+            <span>💰</span>
+            <h3>Save Regularly</h3>
+            <p>Try saving a small amount whenever you receive money.</p>
+        </div>
+
+        <div class="tip-card">
+            <span>🛍️</span>
+            <h3>Think Before Buying</h3>
+            <p>Ask yourself if something is a need or just a want.</p>
+        </div>
+
+        <div class="tip-card">
+            <span>📊</span>
+            <h3>Plan Your Budget</h3>
+            <p>Plan how much money you can spend and save.</p>
+        </div>
+
+    </div>
+
+</div>
+    <!-- RECENT TRANSACTIONS -->
+    <div class="dashboard-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Recent Transactions</h2>
+                <p>Your latest recorded activities</p>
+            </div>
+
+            <button class="secondary-btn" data-go="transactions">
+                View All →
+            </button>
+        </div>
+
+        <div id="dashboardTransactions" class="transaction-list">
+            <p class="empty-state">
+                Login and add transactions to see your activity.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- SIMULATOR PAGE -->
+    <section class="page" id="simulator">
+
+    <div class="page-heading">
+        <span class="eyebrow">LEARN BY MAKING CHOICES</span>
+        <h1>Money Choice Simulator</h1>
+        <p>Read everyday situations, make choices and learn how to manage money wisely.</p>
+    </div>
+
+    <div class="simulator-card">
+
+        <div class="scenario-label" id="scenarioNumber">SCENARIO 01 OF 03</div>
+
+        <h2 id="scenarioTitle">Your Monthly Pocket Money</h2>
+
+        <p id="scenarioDescription">
+            Imagine you receive ₹2,000 as monthly pocket money.
+            You want to buy something you like, but you also have
+            other expenses to consider.
+        </p>
+
+        <div class="scenario-budget">
+            <span>Available fictional budget</span>
+            <strong id="scenarioBudget">₹2,000</strong>
+        </div>
+
+        <h3>What would you choose?</h3>
+
+        <div class="choice-grid" id="scenarioChoices">
+
+            <button class="choice-card" data-choice="save">
+                <span>01</span>
+                <strong>Save a portion</strong>
+                <small>Keep some money for future needs.</small>
+            </button>
+
+            <button class="choice-card" data-choice="spend">
+                <span>02</span>
+                <strong>Buy something now</strong>
+                <small>Spend on something you want.</small>
+            </button>
+
+            <button class="choice-card" data-choice="budget">
+                <span>03</span>
+                <strong>Create a budget</strong>
+                <small>Divide money between needs and wants.</small>
+            </button>
+
+        </div>
+
+        <div id="simulatorResult" class="simulator-result" hidden></div>
+
+        <div id="simulatorNavigation" hidden>
+            <button id="nextScenarioBtn" class="primary-btn">
+                Next Scenario →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- TRANSACTIONS PAGE -->
+    <section class="page" id="transactions">
+
+        <div class="page-heading">
+            <span class="eyebrow">MONEY MANAGEMENT</span>
+            <h1>My Transactions</h1>
+            <p>Add and manage your income and expenses.</p>
+        </div>
+
+        <div class="transaction-layout">
+
+            <div class="dashboard-panel form-panel">
+
+                <h2>Add a Transaction</h2>
+                <p>Enter your transaction details below.</p>
+
+                <form id="transactionForm">
+
+                    <label for="transactionType">Transaction Type</label>
+
+                    <select id="transactionType" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <label for="transactionAmount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="transactionAmount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <label for="transactionCategory">Category</label>
+
+                    <input
+                        type="text"
+                        id="transactionCategory"
+                        placeholder="e.g. Food, Travel, Savings"
+                        required
+                    >
+
+                    <label for="transactionDescription">Description</label>
+
+                    <input
+                        type="text"
+                        id="transactionDescription"
+                        placeholder="Add a short description"
+                    >
+
+                    <label for="transactionDate">Date</label>
+
+                    <input type="date" id="transactionDate" required>
+
+                    <button type="submit" id="addTransactionBtn" class="primary-btn">
+                        + Add Transaction
+                    </button>
+
+                    <p id="transactionMessage" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+
+            <div class="dashboard-panel history-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Transaction History</h2>
+                        <p>Your saved transactions</p>
+                    </div>
+                </div>
+
+                <div id="transactionList" class="transaction-list">
+                    <p class="empty-state">No transactions yet.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- REWARDS PAGE -->
+
+<section class="page" id="rewards">
+
+    <div class="page-heading">
+        <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+        <h1>MoneyWise Rewards 🏆</h1>
+        <p>Learn smart money habits and earn rewards!</p>
+    </div>
+
+    <div class="summary-grid">
+
+        <div class="summary-card income-card">
+            <span>Total Points</span>
+            <h2 id="rewardPoints">0 ⭐</h2>
+            <small>Your earned points</small>
+        </div>
+
+        <div class="summary-card balance-card">
+            <span>Badges Earned</span>
+            <h2 id="badgesEarned">0 🏅</h2>
+            <small>Your achievements</small>
+        </div>
+
+    </div>
+
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Available Badges</h2>
+                <p>Complete challenges to unlock achievements.</p>
+            </div>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <h2>💰 Smart Saver</h2>
+                <p>Complete your first saving challenge.</p>
+                <span id="smartSaverStatus">🔒 Locked</span>
+            </div>
+
+            <div class="feature-card">
+                <h2>📊 Budget Master</h2>
+                <p>Track at least five transactions.</p>
+                <span id="budgetMasterStatus">🔒 Locked</span>
+            </div>
+
+            <div class="feature-card">
+                <h2>🌟 Financial Champion</h2>
+                <p>Earn 100 reward points.</p>
+                <span id="financialChampionStatus">🔒 Locked</span>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+    <!-- ABOUT PAGE -->
+    <section class="page" id="about">
+
+    <div class="page-heading">
+        <span class="eyebrow">ABOUT OUR PROJECT</span>
+        <h1>Making Financial Learning Simple.</h1>
+        <p>Learn about money, make better choices and build smart financial habits.</p>
+    </div>
+
+    <div class="about-card">
+
+        <div class="about-symbol">M</div>
+
+        <h2>What is MoneyWise?</h2>
+
+        <p>
+            MoneyWise is a beginner-friendly financial learning platform
+            designed to help students understand everyday money decisions.
+            Through interactive stories, simple explanations and transaction
+            tracking, users can learn how to manage money responsibly.
+        </p>
+
+        <h3>Why MoneyWise?</h3>
+
+        <p>
+            Many students receive money but may not know how to plan,
+            save or spend it wisely. MoneyWise makes learning about
+            money simple, practical and interactive.
+        </p>
+
+        <h3>Our Mission</h3>
+
+        <p>
+            Our mission is to improve financial awareness and encourage
+            responsible money habits through easy-to-understand learning
+            experiences.
+        </p>
+
+        <h3>What You Can Do With MoneyWise</h3>
+
+        <div class="about-points">
+            <div>✓ Learn through real-life money stories</div>
+            <div>✓ Practise financial decision-making</div>
+            <div>✓ Track income and expenses</div>
+            <div>✓ Understand savings and spending</div>
+            <div>✓ Earn points through the rewards system</div>
+            <div>✓ View your financial dashboard</div>
+        </div>
+
+        <div class="about-highlight">
+            <h3>Our Vision 💜</h3>
+            <p>
+                To help every student become more confident
+                in making everyday financial decisions.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ACCOUNT PAGE -->
+    <section class="page" id="account">
+
+        <div class="page-heading">
+            <span class="eyebrow">WELCOME TO MONEYWISE</span>
+            <h1>Your financial journey starts here.</h1>
+            <p>Create an account or log in to access your dashboard.</p>
+        </div>
+
+        <div class="account-card">
+
+            <h2>Create Account / Login</h2>
+
+            <form id="authForm">
+
+                <label for="userName">Your Name</label>
+                <input
+                    type="text"
+                    id="userName"
+                    placeholder="Enter your name"
+                >
+
+                <label for="userEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="userEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="userPassword">Password</label>
+                <input
+                    type="password"
+                    id="userPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="button" id="signupBtn" class="primary-btn">
+                    Create Account
+                </button>
+
+                <button type="button" id="loginBtn" class="secondary-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="authMessage" aria-live="polite"></p>
+
+            <div id="userSection" hidden>
+                <h3 id="welcomeMessage"></h3>
+                <button type="button" id="logoutBtn" class="secondary-btn">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <a href="#" class="logo" data-page="home">
+        <span class="logo-icon">M</span>
+        MoneyWise
+    </a>
+
+    <p>Learn today. Make smarter choices tomorrow.</p>
+
+    <small>© 2026 MoneyWise. Built for financial awareness.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
+
